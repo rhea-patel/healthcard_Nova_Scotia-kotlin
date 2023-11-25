@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "338241422136",
+    "firebase_url": "https://csci5708-mobile-computing-default-rtdb.firebaseio.com",
+    "project_id": "csci5708-mobile-computing",
+    "storage_bucket": "csci5708-mobile-computing.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:338241422136:android:429c606483be492c60b7cd",
+        "android_client_info": {
+          "package_name": "com.example.healthcardnovascotia"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDSUmjbhfcNnblksDGGBIBDA0BMJwMLYws"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
