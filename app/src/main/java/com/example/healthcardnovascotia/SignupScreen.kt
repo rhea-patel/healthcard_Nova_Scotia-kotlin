@@ -10,10 +10,8 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.firestore
 
 class SignupScreen : AppCompatActivity(), View.OnClickListener {
 
@@ -52,6 +50,9 @@ class SignupScreen : AppCompatActivity(), View.OnClickListener {
             R.id.sign_up -> {
                 // Handle sign-up here
                 val email = emailEditText.text.toString()
+                val intent = Intent(this, Home::class.java)
+                intent.putExtra("USER_EMAIL", email)
+                startActivity(intent)
                 val password = passwordEditText.text.toString()
                 val name = nameEditText.text.toString()
 

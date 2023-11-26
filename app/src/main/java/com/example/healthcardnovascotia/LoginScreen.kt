@@ -75,6 +75,9 @@ class LoginScreen : AppCompatActivity(), View.OnClickListener {
                     // User found, proceed to Home screen
                     val intent = Intent(this, Home::class.java)
                     startActivity(intent)
+                    val intentUserEmail = Intent(this, Home::class.java).apply { putExtra("USER_EMAIL", email)}
+                    startActivity(intentUserEmail)
+
                 }
             }
             .addOnFailureListener { e ->
