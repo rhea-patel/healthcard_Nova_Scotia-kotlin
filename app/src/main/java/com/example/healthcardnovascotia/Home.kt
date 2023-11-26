@@ -1,18 +1,28 @@
 package com.example.healthcardnovascotia
 
+import android.Manifest
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.net.Uri
 import android.os.Bundle
+import android.os.Environment
+import android.os.Parcel
+import android.os.Parcelable
 import android.provider.MediaStore
+import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.LinearLayout
+import android.widget.Toast
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -28,8 +38,12 @@ import android.widget.ImageView
 import android.widget.Toast
 import androidx.core.content.FileProvider
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.FirebaseApp
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.storage.FirebaseStorage
 import java.io.File
 import java.io.FileOutputStream
+import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
@@ -41,15 +55,18 @@ class Home() : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListe
     private lateinit var auth: FirebaseAuth
 
 
+    private var userEmail: String? = null
     constructor(parcel: Parcel) : this() {
 
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        FirebaseApp.initializeApp(this)
         setContentView(R.layout.activity_home)
         val toolbar: Toolbar = findViewById(R.id.toolbar)
         setSupportActionBar(toolbar)
+        userEmail = intent.getStringExtra("USER_EMAIL")
 
         val fab: FloatingActionButton = findViewById(R.id.fab)
         fab.setOnClickListener {
@@ -106,16 +123,17 @@ class Home() : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListe
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
         // Handle navigation view item clicks here.
         val id = item.itemId
-        if (id == R.id.nav_courses) {
+        if (id == R.id.nav_faq) {
             val intent = Intent(getApplicationContext(), MainActivity::class.java)
             startActivity(intent)
-        } else if (id == R.id.nav_events) {
+        } else if (id == R.id.nav_my_documents) {
+            val intentUserEmailDocument = Intent(this, MyDocuments::class.java).apply { putExtra("USER_EMAIL", userEmail)}
+            startActivity(intentUserEmailDocument)
+
+        } else if (id == R.id.nav_upload) {
             val intent = Intent(getApplicationContext(), MainActivity::class.java)
             startActivity(intent)
-        } else if (id == R.id.nav_lectures) {
-            val intent = Intent(getApplicationContext(), MainActivity::class.java)
-            startActivity(intent)
-        } else if (id == R.id.nav_announcements) {
+        } else if (id == R.id.nav_share) {
             val intent = Intent(getApplicationContext(), MainActivity::class.java)
             startActivity(intent)
         } else if (id == R.id.nav_settings) {
@@ -124,12 +142,13 @@ class Home() : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListe
         } else if (id == R.id.nav_logout) {
             finish()
         } else if (id == R.id.nav_share) {
-        } else if (id == R.id.nav_rate) {
+        } else if (id == R.id.nav_settings) {
         }
         val drawer: DrawerLayout = findViewById(R.id.drawer_layout)
         drawer.closeDrawer(GravityCompat.START)
         return true
     }
+
 
     override fun onClick(view: View) {
         if (view.id == R.id.profile) {
@@ -147,6 +166,7 @@ class Home() : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListe
     }
 
     companion object CREATOR : Parcelable.Creator<Home> {
+        private const val TAG = "HomeActivity"
         private const val REQUEST_IMAGE_CAPTURE = 1
         private const val REQUEST_CAMERA_PERMISSION = 100
 
@@ -159,7 +179,6 @@ class Home() : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListe
         }
     }
 
-
     private fun openCamera() {
         val cameraIntent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
         if (intent.resolveActivity(packageManager) != null) {
@@ -170,6 +189,47 @@ class Home() : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListe
     }
 
 
+
+    @SuppressLint("SuspiciousIndentation")
+    private fun uploadImageToFirebaseStorage(imageFile: File) {
+        val userEmail = intent.getStringExtra("USER_EMAIL")
+        Log.d("current user", "Current user is: $userEmail")
+        if (userEmail.isNullOrEmpty()) {
+            Toast.makeText(this, "Please sign in to upload images", Toast.LENGTH_LONG).show()
+            return
+        }
+        val storageRef = FirebaseStorage.getInstance().reference
+        val imageRef = storageRef.child("images/${imageFile.name}")
+        val uploadTask = imageRef.putFile(Uri.fromFile(imageFile))
+
+            uploadTask.addOnSuccessListener {
+                imageRef.downloadUrl.addOnSuccessListener { uri ->
+                    userEmail?.let { email ->
+                        saveDataToFirestore(uri.toString(), email)
+                    }
+                }
+            }.addOnFailureListener {
+            // Handle unsuccessful uploads
+            Toast.makeText(this, "Failed to upload image", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun saveDataToFirestore(imageUrl: String, emailId: String) {
+        val data = hashMapOf(
+            "imageUrl" to imageUrl,
+            "emailId" to emailId
+        )
+        val db = FirebaseFirestore.getInstance()
+        db.collection("images")
+            .add(data)
+            .addOnSuccessListener {
+                Toast.makeText(this, "Image data saved", Toast.LENGTH_SHORT).show()
+            }
+            .addOnFailureListener {
+                Toast.makeText(this, "Error saving image data", Toast.LENGTH_SHORT).show()
+            }
+    }
+
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
 
@@ -177,14 +237,11 @@ class Home() : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListe
             val imageBitmap = data?.extras?.get("data") as? Bitmap
             val imageFile = imageBitmap?.let { saveImageToExternalStorage(it) }
             if (imageFile != null) {
-                Log.d("image","image not null")
-                val finalImage = saveImageToExternalStorage(imageBitmap)
-                sendEmailWithImage(finalImage)
+                uploadImageToFirebaseStorage(imageFile)
+                sendEmailWithImage(imageFile)
             }
         }
     }
-
-
 
     private fun saveImageToExternalStorage(bitmap: Bitmap): File {
         val timeStamp: String =
@@ -193,9 +250,9 @@ class Home() : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListe
 
         val storageDir = getExternalFilesDir(Environment.DIRECTORY_PICTURES)
         val image = File.createTempFile(
-            imageFileName, /* prefix */
-            ".jpg", /* suffix */
-            storageDir /* directory */
+            imageFileName,
+            ".jpeg",
+            storageDir
         )
 
         FileOutputStream(image).use { out ->
@@ -206,27 +263,24 @@ class Home() : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListe
     }
 
     private fun sendEmailWithImage(imageFile: File) {
-        val emailIntent = Intent(Intent.ACTION_SEND)
-        emailIntent.type = "text/plain" // Set the MIME type to plain text
-
-        // Add the email address you want to send the email to
-        emailIntent.putExtra(Intent.EXTRA_EMAIL, arrayOf("healthcardsubmission@gmail.com"))
-
-        // Set the subject of the email
-        emailIntent.putExtra(Intent.EXTRA_SUBJECT, "Health Card Document")
-
-        // Attach the image file to the email
+        // First, get the Uri for the file using FileProvider
         val uri = FileProvider.getUriForFile(
-            this,
+            this@Home,
             "com.example.healthcardnovascotia.fileprovider",
             imageFile
         )
-        emailIntent.putExtra(Intent.EXTRA_STREAM, uri)
 
-        // Add text content to the email
-        emailIntent.putExtra(Intent.EXTRA_TEXT, "Attached is my document.")
+        // Create an Intent for sending the email
+        val emailIntent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain" // Set the MIME type to plain text
+            putExtra(Intent.EXTRA_EMAIL, arrayOf("healthcardsubmission@gmail.com")) // Recipient's email
+            putExtra(Intent.EXTRA_SUBJECT, "Health Card Document") // Email subject
+            putExtra(Intent.EXTRA_STREAM, uri) // Attach the image Uri
+            putExtra(Intent.EXTRA_TEXT, "Attached is my document.") // Email body
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION) // Grant temporary read permission
+        }
 
-        // Check if there's an email app available to handle the intent
+        // Launch the email app
         if (emailIntent.resolveActivity(packageManager) != null) {
             startActivity(Intent.createChooser(emailIntent, "Send email..."))
         } else {
@@ -248,5 +302,4 @@ class Home() : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListe
             }
         }
     }
-
 }
