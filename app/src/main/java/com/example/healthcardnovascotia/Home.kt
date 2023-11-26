@@ -27,6 +27,17 @@ import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.navigation.NavigationView
+import android.Manifest
+import android.graphics.Bitmap
+import java.text.SimpleDateFormat
+import android.os.Environment
+import android.os.Parcel
+import android.os.Parcelable
+import android.util.Log
+import android.widget.ImageView
+import android.widget.Toast
+import androidx.core.content.FileProvider
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.FirebaseApp
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.storage.FirebaseStorage
@@ -41,6 +52,9 @@ class Home() : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListe
     View.OnClickListener, Parcelable {
 
     lateinit var profile: LinearLayout
+    private lateinit var auth: FirebaseAuth
+
+
     private var userEmail: String? = null
     constructor(parcel: Parcel) : this() {
 

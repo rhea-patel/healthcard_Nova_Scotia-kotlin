@@ -70,57 +70,59 @@ class SignupScreen : AppCompatActivity(), View.OnClickListener {
 
     private fun signUpUser(email: String, password: String, name: String) {
         // Check if the user is already registered
-        checkUserExistence(email, password, name)
-    }
-
-    private fun checkUserExistence(email: String, password: String, name: String) {
-        firestore.collection("users")
-            .whereEqualTo("email", email)
-            .get()
-            .addOnSuccessListener { documents ->
-                if (documents.isEmpty) {
-                    // User is not registered, proceed with registration
-                    storeUserData(name, email, password)
+        auth.createUserWithEmailAndPassword(email, password)
+            .addOnCompleteListener(this) { task ->
+                if (task.isSuccessful) {
+                    // Sign up success, update UI or perform additional tasks
+                    val user = auth.currentUser
+                    // Example: Store user information in Firestore
+                    storeUserData(user?.uid, name, email, password)
                     Toast.makeText(
                         this, "Sign up successful!",
                         Toast.LENGTH_SHORT
                     ).show()
-
-                    // Move to LoginScreen after successful sign-up
                     val intent = Intent(this, LoginScreen::class.java)
                     startActivity(intent)
                     finish()
                 } else {
-                    // User is already registered
+                    // If sign up fails, display a message to the user.
                     Toast.makeText(
-                        this, "User with this email already exists. Please sign in.",
+                        this, "Sign up failed. Please try again.",
                         Toast.LENGTH_SHORT
                     ).show()
                 }
             }
-            .addOnFailureListener { e ->
-                Log.w(TAG, "Error checking user existence", e)
-                Toast.makeText(
-                    this, "Sign up failed. Please try again.",
-                    Toast.LENGTH_SHORT
-                ).show()
-            }
     }
 
-    private fun storeUserData(name: String, email: String, password: String) {
-        val user = hashMapOf(
-            "name" to name,
-            "email" to email,
-            "password" to password
-        )
 
-        firestore.collection("users")
-            .add(user)
-            .addOnSuccessListener { documentReference ->
-                Log.d(TAG, "DocumentSnapshot added with ID: ${documentReference.id}")
-            }
-            .addOnFailureListener { e ->
-                Log.w(TAG, "Error adding document", e)
-            }
+    private fun storeUserData(userId: String?, name: String, email: String, password: String) {
+        userId?.let {
+            val user = hashMapOf(
+                "userId" to userId,
+                "name" to name,
+                "email" to email,
+                "password" to password
+            )
+
+            firestore.collection("users")
+                .document(userId)
+                .set(user)
+                .addOnSuccessListener {e ->
+                    // Handle errors here
+                    Toast.makeText(
+                        this, "Document stored sucessfully: $e",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    // DocumentSnapshot added successfully
+                    //                    // You can perform additional actions if needed
+                }
+                .addOnFailureListener { e ->
+                    // Handle errors here
+                    Toast.makeText(
+                        this, "Error storing user data: $e",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+        }
     }
 }
