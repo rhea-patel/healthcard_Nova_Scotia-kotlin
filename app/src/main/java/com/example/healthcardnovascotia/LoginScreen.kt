@@ -10,6 +10,7 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 
 class LoginScreen : AppCompatActivity(), View.OnClickListener {
@@ -19,6 +20,7 @@ class LoginScreen : AppCompatActivity(), View.OnClickListener {
     private lateinit var emailEditText: EditText
     private lateinit var passwordEditText: EditText
 
+    private lateinit var auth: FirebaseAuth
     private lateinit var firestore: FirebaseFirestore
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -29,10 +31,12 @@ class LoginScreen : AppCompatActivity(), View.OnClickListener {
         signUp = findViewById(R.id.sign_up)
         emailEditText = findViewById(R.id.email)
         passwordEditText = findViewById(R.id.password)
+
         signIn.setOnClickListener(this)
         signUp.setOnClickListener(this)
 
-        // Initialize Firestore
+        // Initialize Firebase Auth and Firestore
+        auth = FirebaseAuth.getInstance()
         firestore = FirebaseFirestore.getInstance()
     }
 
@@ -59,30 +63,23 @@ class LoginScreen : AppCompatActivity(), View.OnClickListener {
     }
 
     private fun signInUser(email: String, password: String) {
-        // Query Firestore to check if the user with the provided credentials exists
-        firestore.collection("users")
-            .whereEqualTo("email", email)
-            .whereEqualTo("password", password)
-            .get()
-            .addOnSuccessListener { documents ->
-                if (documents.isEmpty) {
-                    // User not found, show a message or handle accordingly
-                    Toast.makeText(
-                        this, "Invalid email or password. Please sign up.",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                } else {
-                    // User found, proceed to Home screen
+        auth.signInWithEmailAndPassword(email, password)
+            .addOnCompleteListener(this) { task ->
+                if (task.isSuccessful) {
+                    // Sign in success, update UI with the signed-in user's information
+                    Log.d(TAG, "signInWithEmail:success")
+                    val user = auth.currentUser
                     val intent = Intent(this, Home::class.java)
                     startActivity(intent)
+                } else {
+                    // If sign in fails, display a message to the user.
+                    Log.w(TAG, "signInWithEmail:failure", task.exception)
+                    Toast.makeText(
+                        baseContext, "Authentication failed. Please try again.",
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
-            }
-            .addOnFailureListener { e ->
-                Log.w(TAG, "Error checking user existence", e)
-                Toast.makeText(
-                    this, "Sign in failed. Please try again.",
-                    Toast.LENGTH_SHORT
-                ).show()
             }
     }
 }
+

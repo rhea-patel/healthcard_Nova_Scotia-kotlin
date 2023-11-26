@@ -31,7 +31,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Or Sign in with Email Address"
+                android:text="Sign in with Email Address"
                 android:fontFamily="@font/calibri"
                 android:textAlignment="center"
                 android:textSize="18sp"
@@ -81,19 +81,6 @@
                     android:textSize="16sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <TextView
-                android:id="@+id/forgot_password"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:fontFamily="@font/calibri"
-                android:paddingTop="8dp"
-                android:paddingBottom="8dp"
-                android:text="Forgot password?"
-                android:textAlignment="textEnd"
-                android:textColor="@color/colorPrimaryDark"
-                android:textSize="16sp"
-                android:textStyle="bold" />
 
             <Button
                 android:id="@+id/sign_in"

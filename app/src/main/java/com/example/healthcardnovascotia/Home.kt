@@ -27,6 +27,7 @@ import android.util.Log
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.core.content.FileProvider
+import com.google.firebase.auth.FirebaseAuth
 import java.io.File
 import java.io.FileOutputStream
 import java.util.Date
@@ -37,6 +38,8 @@ class Home() : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListe
     View.OnClickListener, Parcelable {
 
     lateinit var profile: LinearLayout
+    private lateinit var auth: FirebaseAuth
+
 
     constructor(parcel: Parcel) : this() {
 
