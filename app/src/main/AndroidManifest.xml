@@ -72,9 +72,10 @@
                 android:resource="@xml/file_paths"/>
         </provider>
         <activity
-            android:name=".SignupScreen"
+            android:name=".Faq"
             android:configChanges="orientation|screenSize"
-            android:theme="@style/MyAppTheme" />
+            android:label="FAQ"
+            android:theme="@style/AppTheme" />
     </application>
 
 </manifest>

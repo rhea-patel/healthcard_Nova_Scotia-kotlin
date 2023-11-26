@@ -98,7 +98,7 @@ class Home() : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListe
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         // Inflate the menu; this adds items to the action bar if it is present.
-        getMenuInflater().inflate(R.menu.home, menu)
+        menuInflater.inflate(R.menu.home, menu)
         return true
     }
 
@@ -114,20 +114,20 @@ class Home() : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListe
         // Handle navigation view item clicks here.
         val id = item.itemId
         if (id == R.id.nav_faq) {
-            val intent = Intent(getApplicationContext(), MainActivity::class.java)
+            val intent = Intent(applicationContext, Faq::class.java)
             startActivity(intent)
         } else if (id == R.id.nav_my_documents) {
             val intentUserEmailDocument = Intent(this, MyDocuments::class.java).apply { putExtra("USER_EMAIL", userEmail)}
             startActivity(intentUserEmailDocument)
 
         } else if (id == R.id.nav_upload) {
-            val intent = Intent(getApplicationContext(), MainActivity::class.java)
+            val intent = Intent(applicationContext, MainActivity::class.java)
             startActivity(intent)
         } else if (id == R.id.nav_share) {
-            val intent = Intent(getApplicationContext(), MainActivity::class.java)
+            val intent = Intent(applicationContext, MainActivity::class.java)
             startActivity(intent)
         } else if (id == R.id.nav_settings) {
-            val intent = Intent(getApplicationContext(), MainActivity::class.java)
+            val intent = Intent(applicationContext, MainActivity::class.java)
             startActivity(intent)
         } else if (id == R.id.nav_logout) {
             finish()
