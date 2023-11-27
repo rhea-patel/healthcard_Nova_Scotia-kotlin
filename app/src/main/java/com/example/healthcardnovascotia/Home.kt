@@ -178,13 +178,10 @@ class Home() : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListe
             // Open MyDocuments activity with user email as an extra
             val intentUserEmailDocument = Intent(this, MyDocuments::class.java).apply { putExtra("USER_EMAIL", userEmail)}
             startActivity(intentUserEmailDocument)
-        } else if (id == R.id.nav_upload) {
-            // Open MainActivity (or another appropriate activity) for upload
-            val intent = Intent(applicationContext, MainActivity::class.java)
-            startActivity(intent)
+
         } else if (id == R.id.nav_share) {
-            // Open MainActivity (or another appropriate activity) for sharing
-            val intent = Intent(applicationContext, MainActivity::class.java)
+            val intent = Intent(applicationContext, share::class.java)
+
             startActivity(intent)
         } else if (id == R.id.nav_maps) {
             // Open Maps activity

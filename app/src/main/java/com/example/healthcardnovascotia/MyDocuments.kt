@@ -1,6 +1,7 @@
 package com.example.healthcardnovascotia
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxSize
@@ -23,10 +24,8 @@ class MyDocuments : ComponentActivity() {
 
         // Set the content view using Jetpack Compose
         setContent {
-            // Retrieve user email from the intent
             val userEmail = intent.getStringExtra("USER_EMAIL")
-
-            // Create a mutable state to hold the image URL
+            Log.d("user email","User email: "+userEmail)
             val imageUrl = remember { mutableStateOf("") }
 
             // Fetch images only if userEmail is available
@@ -39,7 +38,7 @@ class MyDocuments : ComponentActivity() {
                         for (document in documents) {
                             // Get the image URL from Firestore
                             imageUrl.value = document.getString("imageUrl") ?: ""
-                            break // Display the first image found
+                            break
                         }
                     }
             }
@@ -57,8 +56,6 @@ class MyDocuments : ComponentActivity() {
         }
     }
 }
-
-// Composable function to display the user's image or a message if no document is found
 @Composable
 fun UserImage(imageUrl: String, modifier: Modifier = Modifier) {
     // Check if the image URL is not empty

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <ImageView
+        android:id="@+id/imageViewCardBackground"
+        android:layout_width="0dp"
+        android:layout_height="200dp"
+        android:layout_marginTop="4dp"
+        android:contentDescription="@string/health_card"
+        android:src="@drawable/card_background"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    <ImageView
+        android:id="@+id/imageViewProfile"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:src="@drawable/profile_placeholder"
+        app:layout_constraintStart_toStartOf="@id/imageViewCardBackground"
+        app:layout_constraintTop_toTopOf="@id/imageViewCardBackground"
+        android:layout_marginStart="16dp"
+        android:contentDescription="@string/profile_image"/>
+
+    <TextView
+        android:id="@+id/textViewNameLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/name"
+        android:textStyle="bold"
+        android:textColor="#000000"
+        android:shadowColor="#000000"
+        android:shadowDx="1"
+        android:shadowDy="1"
+        android:shadowRadius="2"
+        android:layout_marginStart="8dp"
+        app:layout_constraintStart_toEndOf="@id/imageViewProfile"
+        app:layout_constraintTop_toTopOf="@id/imageViewProfile" />
+
+    <TextView
+        android:id="@+id/textViewName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Anita Jean Walker"
+        android:textColor="#000000"
+        android:shadowColor="#000000"
+        android:shadowDx="1"
+        android:shadowDy="1"
+        android:shadowRadius="2"
+        app:layout_constraintStart_toStartOf="@id/textViewNameLabel"
+        app:layout_constraintEnd_toEndOf="@id/imageViewCardBackground"
+        app:layout_constraintTop_toBottomOf="@id/textViewNameLabel" />
+
+    <TextView
+        android:id="@+id/textViewCardNumberLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/card_number"
+        android:textStyle="bold"
+        android:textColor="#000000"
+        android:shadowColor="#000000"
+        android:shadowDx="1"
+        android:shadowDy="1"
+        android:shadowRadius="2"
+        app:layout_constraintStart_toStartOf="@id/textViewName"
+        app:layout_constraintTop_toBottomOf="@id/textViewName"
+        android:layout_marginTop="8dp"/>
+
+    <TextView
+        android:id="@+id/textViewCardNumber"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="1234 - 5678 - 890 - XX"
+        android:textColor="#000000"
+        android:shadowColor="#000000"
+        android:shadowDx="1"
+        android:shadowDy="1"
+        android:shadowRadius="2"
+        app:layout_constraintStart_toStartOf="@id/textViewCardNumberLabel"
+        app:layout_constraintEnd_toEndOf="@id/textViewName"
+        app:layout_constraintTop_toBottomOf="@id/textViewCardNumberLabel" />
+
+    <Button
+        android:id="@+id/buttonSharePrint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Share or Print"
+        android:drawablePadding="8dp"
+        android:padding="12dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/imageViewCardBackground"
+        app:layout_constraintVertical_bias="0.134" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
