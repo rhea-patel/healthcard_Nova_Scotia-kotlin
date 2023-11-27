@@ -1,6 +1,5 @@
 package com.example.healthcardnovascotia
 
-import android.annotation.SuppressLint
 import android.os.Bundle
 import android.util.Log
 import android.widget.TextView
@@ -12,13 +11,13 @@ import com.google.firebase.firestore.FirebaseFirestore
 
 class MyProfile : AppCompatActivity() {
 
+    // Firebase instances
     private lateinit var firestore: FirebaseFirestore
     private lateinit var auth: FirebaseAuth
 
+    // UI elements
     private lateinit var userNameTextView: TextView
-    private lateinit var locationTextView: TextView
     private lateinit var nameDetailsTextView: TextView
-    private lateinit var phoneNoDetailsTextView: TextView
     private lateinit var emailDetailsTextView: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -26,13 +25,13 @@ class MyProfile : AppCompatActivity() {
         setContentView(R.layout.activity_my_profile)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
+        // Initialize Firebase
         firestore = FirebaseFirestore.getInstance()
         auth = FirebaseAuth.getInstance()
 
+        // Initialize UI elements
         userNameTextView = findViewById(R.id.user_name)
-        //locationTextView = findViewById(R.id.location)
         nameDetailsTextView = findViewById(R.id.name_details)
-        //phoneNoDetailsTextView = findViewById(R.id.phone_no_details)
         emailDetailsTextView = findViewById(R.id.user_email)
 
         // Get the current user
@@ -52,6 +51,7 @@ class MyProfile : AppCompatActivity() {
     }
 
     override fun onSupportNavigateUp(): Boolean {
+        // Handle "Up" button press
         finish()
         return true
     }
@@ -67,13 +67,10 @@ class MyProfile : AppCompatActivity() {
                         // User found, retrieve and display data
                         val userData: DocumentSnapshot = documents.documents[0]
                         val userName = userData.getString("name")
-                        //val userLocation = userData.getString("location")
-                        //val userPhoneNo = userData.getString("phone_no")
 
+                        // Update UI elements with user data
                         userNameTextView.text = userName
-                        //locationTextView.text = "Location: $userLocation"
                         nameDetailsTextView.text = userName
-                        //phoneNoDetailsTextView.text = "Phone No.: $userPhoneNo"
                         emailDetailsTextView.text = userEmail
                     } else {
                         // User not found, handle accordingly
@@ -83,6 +80,7 @@ class MyProfile : AppCompatActivity() {
                     }
                 }
                 .addOnFailureListener { e ->
+                    // Handle Firestore query failure
                     Log.w(TAG, "Error getting user data", e)
                 }
         }

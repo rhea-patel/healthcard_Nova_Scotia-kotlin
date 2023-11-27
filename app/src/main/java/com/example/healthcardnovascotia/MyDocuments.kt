@@ -1,6 +1,7 @@
 package com.example.healthcardnovascotia
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,49 +19,55 @@ import com.google.firebase.firestore.FirebaseFirestore
 
 class MyDocuments : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Call the superclass onCreate method
         super.onCreate(savedInstanceState)
 
+        // Set the content view using Jetpack Compose
         setContent {
-            val userEmail = intent.getStringExtra("USER_EMAIL") // Replace with actual user email
+            val userEmail = intent.getStringExtra("USER_EMAIL")
+            Log.d("user email","User email: "+userEmail)
             val imageUrl = remember { mutableStateOf("") }
 
+            // Fetch images only if userEmail is available
             if (!userEmail.isNullOrEmpty()) {
-                // Fetch images only if userEmail is available
+                // Query Firestore for images based on the user's email
                 FirebaseFirestore.getInstance().collection("images")
                     .whereEqualTo("emailId", userEmail)
                     .get()
                     .addOnSuccessListener { documents ->
                         for (document in documents) {
+                            // Get the image URL from Firestore
                             imageUrl.value = document.getString("imageUrl") ?: ""
-                            break // Display the first image found
+                            break
                         }
                     }
             }
 
+            // Set up the Compose UI using the HEALTHCARDNOVASCOTIATheme
             HEALTHCARDNOVASCOTIATheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
+                    // Display the user's image using the UserImage composable
                     UserImage(imageUrl.value)
                 }
             }
         }
-
     }
-
 }
-
-
 @Composable
 fun UserImage(imageUrl: String, modifier: Modifier = Modifier) {
+    // Check if the image URL is not empty
     if (imageUrl.isNotEmpty()) {
+        // Display the image using the AsyncImage composable
         AsyncImage(
             model = imageUrl,
             contentDescription = "User Documents",
             modifier = modifier
         )
     } else {
+        // Display a message if no document is found
         Text("No Document found", modifier = modifier)
     }
 }
