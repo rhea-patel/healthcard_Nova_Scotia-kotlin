@@ -26,12 +26,14 @@ class SignupScreen : AppCompatActivity(), View.OnClickListener {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_signup_screen)
 
+        // Initialize UI elements
         signIn = findViewById(R.id.sign_in)
         signUpButton = findViewById(R.id.sign_up)
         emailEditText = findViewById(R.id.email)
         passwordEditText = findViewById(R.id.password)
         nameEditText = findViewById(R.id.fullname)
 
+        // Set up click listeners
         signIn.setOnClickListener(this)
         signUpButton.setOnClickListener(this)
 
@@ -43,21 +45,24 @@ class SignupScreen : AppCompatActivity(), View.OnClickListener {
     override fun onClick(view: View) {
         when (view.id) {
             R.id.sign_in -> {
-                finish()
+                // Handle the "Sign In" button click
+                finish() // Close the current activity
             }
             R.id.sign_up -> {
-                // Handle sign-up here
+                // Handle the "Sign Up" button click
                 val email = emailEditText.text.toString()
                 val password = passwordEditText.text.toString()
                 val name = nameEditText.text.toString()
 
                 if (isValidInput(email, password, name)) {
-                    // Only create and start the intent if the input is valid
+                    // If input is valid, create and start the intent to Home activity
                     val intent = Intent(this, Home::class.java)
                     intent.putExtra("USER_EMAIL", email)
                     startActivity(intent)
+                    // Sign up the user
                     signUpUser(email, password, name)
                 } else {
+                    // Show a toast if input is not valid
                     Toast.makeText(
                         this, "Please fill in all fields.",
                         Toast.LENGTH_SHORT
@@ -66,7 +71,6 @@ class SignupScreen : AppCompatActivity(), View.OnClickListener {
             }
         }
     }
-
 
     private fun signUpUser(email: String, password: String, name: String) {
         // Check if the user is already registered
@@ -81,9 +85,10 @@ class SignupScreen : AppCompatActivity(), View.OnClickListener {
                         this, "Sign up successful!",
                         Toast.LENGTH_SHORT
                     ).show()
+                    // Redirect to the LoginScreen activity
                     val intent = Intent(this, LoginScreen::class.java)
                     startActivity(intent)
-                    finish()
+                    finish() // Close the current activity
                 } else {
                     // If sign up fails, display a message to the user.
                     Toast.makeText(
@@ -125,8 +130,8 @@ class SignupScreen : AppCompatActivity(), View.OnClickListener {
         return true
     }
 
-
     private fun storeUserData(userId: String?, name: String, email: String, password: String) {
+        // Store user data in Firestore
         userId?.let {
             val user = hashMapOf(
                 "userId" to userId,
@@ -138,17 +143,15 @@ class SignupScreen : AppCompatActivity(), View.OnClickListener {
             firestore.collection("users")
                 .document(userId)
                 .set(user)
-                .addOnSuccessListener {e ->
-                    // Handle errors here
+                .addOnSuccessListener { e ->
+                    // Handle success or additional actions
                     Toast.makeText(
-                        this, "Document stored sucessfully: $e",
+                        this, "Document stored successfully: $e",
                         Toast.LENGTH_SHORT
                     ).show()
-                    // DocumentSnapshot added successfully
-                    //                    // You can perform additional actions if needed
                 }
                 .addOnFailureListener { e ->
-                    // Handle errors here
+                    // Handle errors
                     Toast.makeText(
                         this, "Error storing user data: $e",
                         Toast.LENGTH_SHORT
