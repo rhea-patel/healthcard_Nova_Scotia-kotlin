@@ -69,7 +69,7 @@ class LoginScreen : AppCompatActivity(), View.OnClickListener {
                     // Sign in success, update UI with the signed-in user's information
                     Log.d(TAG, "signInWithEmail:success")
                     val user = auth.currentUser
-                    val intent = Intent(this, Home::class.java)
+                    val intent = Intent(this, Home::class.java).putExtra("USER_EMAIL", email)
                     startActivity(intent)
                 } else {
                     // If sign in fails, display a message to the user.

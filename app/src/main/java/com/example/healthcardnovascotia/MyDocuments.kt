@@ -1,6 +1,7 @@
 package com.example.healthcardnovascotia
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,7 +22,8 @@ class MyDocuments : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            val userEmail = intent.getStringExtra("USER_EMAIL") // Replace with actual user email
+            val userEmail = intent.getStringExtra("USER_EMAIL")
+            Log.d("user email","User email: "+userEmail)
             val imageUrl = remember { mutableStateOf("") }
 
             if (!userEmail.isNullOrEmpty()) {
@@ -32,7 +34,7 @@ class MyDocuments : ComponentActivity() {
                     .addOnSuccessListener { documents ->
                         for (document in documents) {
                             imageUrl.value = document.getString("imageUrl") ?: ""
-                            break // Display the first image found
+                            break
                         }
                     }
             }
@@ -50,8 +52,6 @@ class MyDocuments : ComponentActivity() {
     }
 
 }
-
-
 @Composable
 fun UserImage(imageUrl: String, modifier: Modifier = Modifier) {
     if (imageUrl.isNotEmpty()) {

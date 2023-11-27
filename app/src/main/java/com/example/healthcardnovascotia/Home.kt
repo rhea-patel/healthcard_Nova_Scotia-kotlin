@@ -142,11 +142,9 @@ class Home() : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListe
             val intentUserEmailDocument = Intent(this, MyDocuments::class.java).apply { putExtra("USER_EMAIL", userEmail)}
             startActivity(intentUserEmailDocument)
 
-        } else if (id == R.id.nav_upload) {
-            val intent = Intent(applicationContext, MainActivity::class.java)
-            startActivity(intent)
         } else if (id == R.id.nav_share) {
-            val intent = Intent(applicationContext, MainActivity::class.java)
+            val intent = Intent(applicationContext, share::class.java)
+
             startActivity(intent)
         } else if (id == R.id.nav_maps) {
             val intent = Intent(applicationContext, Maps::class.java)
