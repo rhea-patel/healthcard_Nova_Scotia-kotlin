@@ -46,9 +46,9 @@ class LoginScreen : AppCompatActivity(), View.OnClickListener {
                 val email = emailEditText.text.toString()
                 val password = passwordEditText.text.toString()
 
-                if (email.isNotEmpty() && password.isNotEmpty()) {
+                if (isValidInput(email, password)) {
                     signInUser(email, password)
-                } else {
+                }else {
                     Toast.makeText(
                         this, "Please enter email and password.",
                         Toast.LENGTH_SHORT
@@ -80,6 +80,28 @@ class LoginScreen : AppCompatActivity(), View.OnClickListener {
                     ).show()
                 }
             }
+    }
+
+    private fun isValidInput(email: String, password: String): Boolean {
+        // Validate email
+        if (email.isEmpty() || !android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            Toast.makeText(
+                this, "Please enter a valid email address.",
+                Toast.LENGTH_SHORT
+            ).show()
+            return false
+        }
+
+        // Validate password (you can add more criteria as needed)
+        if (password.isEmpty()) {
+            Toast.makeText(
+                this, "Please enter your password.",
+                Toast.LENGTH_SHORT
+            ).show()
+            return false
+        }
+
+        return true
     }
 }
 

@@ -6,6 +6,9 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
 
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
     <uses-feature
         android:name="android.hardware.camera"
         android:required="false" />
@@ -22,6 +25,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.HEALTHCARDNOVASCOTIA"
         tools:targetApi="34">
+
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyCbc1qkyAr0GxFb8QT3SjlFIbZCqGCKcTI" />
         <activity
             android:name=".SplashScreenActivity"
             android:exported="true"
@@ -75,6 +82,23 @@
             android:name=".Faq"
             android:configChanges="orientation|screenSize"
             android:label="FAQ"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".OngoingEvents"
+            android:configChanges="orientation|screenSize"
+            android:label="Ongoing Events"
+            android:theme="@style/AppTheme" />
+
+        <activity
+            android:name=".Maps"
+            android:configChanges="orientation|screenSize"
+            android:label="Maps"
+            android:theme="@style/AppTheme" />
+
+        <activity
+            android:name=".Announcement"
+            android:configChanges="orientation|screenSize"
+            android:label="Announcements"
             android:theme="@style/AppTheme" />
     </application>
 

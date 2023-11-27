@@ -1,9 +1,7 @@
 package com.example.healthcardnovascotia
 
-import android.content.ContentValues.TAG
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
@@ -50,13 +48,14 @@ class SignupScreen : AppCompatActivity(), View.OnClickListener {
             R.id.sign_up -> {
                 // Handle sign-up here
                 val email = emailEditText.text.toString()
-                val intent = Intent(this, Home::class.java)
-                intent.putExtra("USER_EMAIL", email)
-                startActivity(intent)
                 val password = passwordEditText.text.toString()
                 val name = nameEditText.text.toString()
 
-                if (email.isNotEmpty() && password.isNotEmpty() && name.isNotEmpty()) {
+                if (isValidInput(email, password, name)) {
+                    // Only create and start the intent if the input is valid
+                    val intent = Intent(this, Home::class.java)
+                    intent.putExtra("USER_EMAIL", email)
+                    startActivity(intent)
                     signUpUser(email, password, name)
                 } else {
                     Toast.makeText(
@@ -67,6 +66,7 @@ class SignupScreen : AppCompatActivity(), View.OnClickListener {
             }
         }
     }
+
 
     private fun signUpUser(email: String, password: String, name: String) {
         // Check if the user is already registered
@@ -92,6 +92,37 @@ class SignupScreen : AppCompatActivity(), View.OnClickListener {
                     ).show()
                 }
             }
+    }
+
+    private fun isValidInput(email: String, password: String, name: String): Boolean {
+        // Validate email
+        if (email.isEmpty() || !android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            Toast.makeText(
+                this, "Please enter a valid email address.",
+                Toast.LENGTH_SHORT
+            ).show()
+            return false
+        }
+
+        // Validate password (you can add more criteria as needed)
+        if (password.isEmpty() || password.length < 6) {
+            Toast.makeText(
+                this, "Password must be at least 6 characters long.",
+                Toast.LENGTH_SHORT
+            ).show()
+            return false
+        }
+
+        // Validate name (you can add more criteria as needed)
+        if (name.isEmpty()) {
+            Toast.makeText(
+                this, "Please enter your name.",
+                Toast.LENGTH_SHORT
+            ).show()
+            return false
+        }
+
+        return true
     }
 
 

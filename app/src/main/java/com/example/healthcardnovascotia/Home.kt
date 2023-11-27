@@ -17,6 +17,7 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.LinearLayout
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatActivity
@@ -43,6 +44,8 @@ class Home() : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListe
 
     lateinit var profile: LinearLayout
     private lateinit var auth: FirebaseAuth
+    private lateinit var ongViewAllTextView: TextView
+    private lateinit var annViewAll: TextView
 
 
     private var userEmail: String? = null
@@ -85,6 +88,25 @@ class Home() : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListe
         val header: View = navigationView.getHeaderView(0)
         profile = header.findViewById(R.id.profile)
         profile.setOnClickListener(this)
+
+        // Find your TextView by its ID
+        ongViewAllTextView = findViewById(R.id.ongviewall)
+
+        // Set an OnClickListener to the TextView
+        ongViewAllTextView.setOnClickListener {
+            // When clicked, open the FAQ page
+            val intent = Intent(this, OngoingEvents::class.java)
+            startActivity(intent)
+        }
+
+        annViewAll = findViewById(R.id.viewAllAnnouncement)
+
+
+        annViewAll.setOnClickListener {
+            // When clicked, open the FAQ page
+            val intent = Intent(this, Announcement::class.java)
+            startActivity(intent)
+        }
     }
 
     override fun onBackPressed() {
@@ -126,13 +148,11 @@ class Home() : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListe
         } else if (id == R.id.nav_share) {
             val intent = Intent(applicationContext, MainActivity::class.java)
             startActivity(intent)
-        } else if (id == R.id.nav_settings) {
-            val intent = Intent(applicationContext, MainActivity::class.java)
+        } else if (id == R.id.nav_maps) {
+            val intent = Intent(applicationContext, Maps::class.java)
             startActivity(intent)
         } else if (id == R.id.nav_logout) {
             finish()
-        } else if (id == R.id.nav_share) {
-        } else if (id == R.id.nav_settings) {
         }
         val drawer: DrawerLayout = findViewById(R.id.drawer_layout)
         drawer.closeDrawer(GravityCompat.START)
